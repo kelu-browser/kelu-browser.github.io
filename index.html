@@ -1,192 +1,191 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KELU Browser | The Voice-First Web</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <style>
-        body { background-color: #050505; color: #f5f5f5; font-family: 'Inter', sans-serif; overflow-x: hidden; }
-        .gradient-text { background: linear-gradient(135deg, #a855f7, #3b82f6, #50FA7B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% 200%; animation: gradientShift 5s ease infinite; }
-        
-        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        
-        /* Bento Box Styling */
-        .bento-card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 1.5rem; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; }
-        .bento-card:hover { transform: translateY(-5px) scale(1.01); border-color: rgba(168, 85, 247, 0.5); box-shadow: 0 10px 40px -10px rgba(168, 85, 247, 0.2); }
-        .bento-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent); transform: skewX(-20deg); transition: 0.5s; }
-        .bento-card:hover::before { left: 150%; }
-
-        /* Animated Voice Waves */
-        .wave-container { display: flex; align-items: center; justify-content: center; gap: 4px; height: 30px; }
-        .wave { width: 4px; background: #a855f7; border-radius: 10px; animation: waveAnim 1s ease-in-out infinite alternate; }
-        .wave:nth-child(1) { height: 10px; animation-delay: 0.0s; }
-        .wave:nth-child(2) { height: 20px; animation-delay: 0.2s; }
-        .wave:nth-child(3) { height: 30px; animation-delay: 0.4s; }
-        .wave:nth-child(4) { height: 20px; animation-delay: 0.6s; }
-        .wave:nth-child(5) { height: 10px; animation-delay: 0.8s; }
-        @keyframes waveAnim { 0% { height: 5px; opacity: 0.5; } 100% { height: 30px; opacity: 1; background: #3b82f6; } }
-
-        /* Floating Mockup */
-        .floating-mockup { animation: float 6s ease-in-out infinite; box-shadow: 0 0 60px rgba(168, 85, 247, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); }
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
-        
-        /* Glow Button */
-        .glow-btn { position: relative; }
-        .glow-btn::after { content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px; background: linear-gradient(45deg, #a855f7, #3b82f6, #a855f7); z-index: -1; border-radius: 9999px; filter: blur(10px); opacity: 0; transition: opacity 0.3s; }
-        .glow-btn:hover::after { opacity: 0.7; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KELU Browser | Search, ask, or just speak.</title>
+<meta name="description" content="Voice-first AI web browser for Android. Hands-free Hindi and English voice control, offline Nano AI, .kwf automations, ad blocker and 5 adaptive themes.">
+<meta property="og:title" content="KELU Browser">
+<meta property="og:description" content="Search, ask, or just speak.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23065f5b'/><text x='50' y='72' font-size='64' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>K</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--teal:#065f5b;--accent:#0ea5a4;--ink:#101418;--muted:#5b6672;--bg:#f7f7f4;--card:#fff;--line:#e5e5df}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px;letter-spacing:-.5px}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:22px;position:relative}
+.mark:after{content:"";width:7px;height:7px;border-radius:50%;background:#5eead4;position:absolute;right:5px;bottom:5px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;border:1px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.small{padding:10px 20px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:70px 0 90px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-2.5px;margin:16px 0}
+h1 span{color:var(--teal)}
+.sub{font-size:20px;color:var(--muted);max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.phone{width:min(320px,88vw);margin:auto;background:#0a0a0a;border-radius:44px;padding:12px;box-shadow:0 35px 80px rgba(0,0,0,.22)}
+.screen{border-radius:34px;overflow:hidden;min-height:580px;padding:26px 20px;display:flex;flex-direction:column;transition:.4s;background:#fff;color:#101418}
+.screen .bar{display:flex;justify-content:space-between;font-size:12px;opacity:.6}
+.voice{margin-top:70px;text-align:center}
+.waves{display:flex;gap:5px;justify-content:center;align-items:center;height:42px}
+.waves i{width:5px;border-radius:9px;background:var(--accent);animation:w 1s ease-in-out infinite alternate}
+.waves i:nth-child(1){height:14px}.waves i:nth-child(2){height:30px;animation-delay:.15s}.waves i:nth-child(3){height:42px;animation-delay:.3s}.waves i:nth-child(4){height:30px;animation-delay:.45s}.waves i:nth-child(5){height:14px;animation-delay:.6s}
+@keyframes w{to{transform:scaleY(.45);opacity:.5}}
+#command{font-size:23px;font-weight:800;letter-spacing:-.6px;min-height:70px;margin-top:18px}
+#result{color:inherit;opacity:.65;font-size:14px;min-height:44px}
+.dock{margin-top:auto;display:flex;justify-content:space-around;padding:14px;border-radius:22px;background:rgba(127,127,127,.14);font-size:19px}
+section{padding:90px 0}
+h2{font-size:clamp(34px,5vw,54px);letter-spacing:-1.8px;line-height:1.08;margin-bottom:16px}
+.lead{color:var(--muted);font-size:18px;max-width:640px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.chip{padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:600}
+.chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.dark{background:#050505;color:#f5f5f2}
+.dark .lead{color:#a8adb5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px}
+.dark .card{background:#111;border-color:#222}
+.card h3{font-size:22px;letter-spacing:-.6px;margin-bottom:10px}
+.card p{color:var(--muted)} .dark .card p{color:#a8adb5}
+.icon{font-size:28px;margin-bottom:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.themeBtns{display:grid;gap:10px;margin-top:28px}
+.themeBtns button{text-align:left;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.themeBtns button.active{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+.quote{text-align:center;padding:110px 0}
+.quote blockquote{font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-2px;line-height:1.1}
+.quote span{color:var(--teal)}
+footer{border-top:1px solid var(--line);padding:34px 0 100px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sticky{position:fixed;left:16px;right:16px;bottom:16px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 12px 12px 22px;display:none;justify-content:space-between;align-items:center;font-weight:700;z-index:9}
+.sticky a{background:#fff;color:#000;padding:10px 18px;border-radius:999px}
+@media(max-width:820px){.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.sticky{display:flex}section{padding:64px 0}}
+</style>
 </head>
-<body class="antialiased selection:bg-purple-500 selection:text-white flex flex-col min-h-screen">
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#"><span class="mark">K</span>KELU Browser</a>
+  <a class="btn small" href="#download">Get the App</a>
+</nav>
 
-    <!-- Ambient Background Glow -->
-    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-purple-900/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+<header class="hero">
+  <div>
+    <p class="eyebrow">Voice-first AI Browser</p>
+    <h1>Search, ask, or <span>just speak.</span></h1>
+    <p class="sub">Hindi aur English mein bolkar pura web chalao. Websites kholo, page suno, form bharo, kaam automate karo. Haath lagaye bina.</p>
+    <div class="actions" id="download">
+      <a class="btn primary" href="https://github.com/arjungaur1/kelu-browser/releases/latest/download/app-release.apk">Download Direct APK</a>
+      <a class="btn" href="https://indusapp.store/os3f4be1" target="_blank" rel="noopener">Get on Indus Appstore</a>
+    </div>
+    <p class="note">Offline Nano AI included. No account. No API key required.</p>
+  </div>
 
-    <!-- Navigation -->
-    <nav class="container mx-auto px-6 py-8 flex justify-between items-center" data-aos="fade-down" data-aos-duration="1000">
-        <div class="flex items-center text-2xl font-extrabold tracking-tighter">
-            <!-- Brand Logo SVG -->
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" class="w-10 h-10 mr-3">
-                <path fill="#06010F" d="M54,4 A50,50 0 1,0 54.001,4 Z" />
-                <path fill="#160238" fill-opacity="0.85" d="M54,16 A38,38 0 1,0 54.001,16 Z" />
-                <path fill="#220550" fill-opacity="0.6" d="M54,30 A24,24 0 1,0 54.001,30 Z" />
-                <path fill="none" stroke="#BD93F9" stroke-width="1.2" d="M54,5.5 A48.5,48.5 0 1,0 54.001,5.5 Z" />
-                <path fill="none" stroke="#FF79C6" stroke-width="1.0" stroke-opacity="0.55" d="M18,44 Q36,18 72,28 Q96,36 90,64 Q82,88 54,90" />
-                <path fill="none" stroke="#50FA7B" stroke-width="1.2" d="M54,16 A2.2,2.2 0 1,0 54.001,16 Z" />
-                <path fill="none" stroke="#8BE9FD" stroke-width="2.0" stroke-opacity="0.75" d="M26,54 Q54,30 82,54 Q54,78 26,54 Z" />
-                <path fill="none" stroke="#BD93F9" stroke-width="7.5" stroke-linecap="round" d="M38,25 L38,83" />
-                <path fill="none" stroke="#8BE9FD" stroke-width="6.5" stroke-linecap="round" d="M38,52 L73,25" />
-                <path fill="none" stroke="#8BE9FD" stroke-width="6.5" stroke-linecap="round" d="M38,57 L73,83" />
-            </svg>
-            KELU Browser
-        </div>
-        <a href="#download" class="text-sm font-semibold text-gray-300 hover:text-white transition bg-white/5 px-5 py-2 rounded-full border border-white/10 hover:bg-white/10">
-            Get the App
-        </a>
-    </nav>
+  <div class="phone" aria-label="KELU Browser phone preview">
+    <div class="screen" id="screen">
+      <div class="bar"><span>9:41</span><span>KELU</span><span>5G</span></div>
+      <div class="voice">
+        <div class="waves"><i></i><i></i><i></i><i></i><i></i></div>
+        <p id="command">"Kelu, aaj ki khabar sunao"</p>
+        <p id="result">Top news padhkar suna raha hoon...</p>
+      </div>
+      <div class="dock"><span>⌂</span><span>▦</span><span>🎙</span><span>▤</span><span>☰</span></div>
+    </div>
+  </div>
+</header>
+</div>
 
-    <!-- Hero Section -->
-    <header class="container mx-auto px-6 pt-20 pb-24 md:pt-32 text-center flex flex-col justify-center items-center relative">
-        
-        <div data-aos="fade-up" data-aos-duration="1000" class="inline-flex items-center gap-3 py-1.5 px-4 rounded-full bg-purple-900/20 border border-purple-500/30 text-purple-300 text-sm font-semibold mb-8 backdrop-blur-md">
-            <div class="wave-container">
-                <div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div>
-            </div>
-            100% Voice-Operated AI
-        </div>
+<section class="wrap">
+  <p class="eyebrow">Try a command</p>
+  <h2>Bolna hi interface hai.</h2>
+  <p class="lead">Neeche koi command chuno, upar phone mein dekho KELU kya karega.</p>
+  <div class="chips" id="chips"></div>
+</section>
 
-        <h1 data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000" class="text-6xl md:text-8xl font-extrabold mb-6 tracking-tighter leading-tight max-w-5xl">
-            The Web, <br>
-            <span class="gradient-text">Commanded by Voice.</span>
-        </h1>
-        
-        <p data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" class="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
-            We are giving visually impaired users absolute digital independence. No touch. No screen readers. Just pure voice computing.
-        </p>
-        
-        <!-- Action Buttons -->
-        <div id="download" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000" class="flex flex-col sm:flex-row gap-5 justify-center w-full sm:w-auto mb-20 z-10">
-            <!-- Direct APK (Primary) - always points to the latest GitHub release asset -->
-            <a href="https://github.com/arjungaur1/kelu-browser/releases/latest/download/app-release.apk" class="glow-btn bg-white text-black font-extrabold py-4 px-10 rounded-full hover:bg-gray-100 transition flex items-center justify-center gap-3 shadow-2xl">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                Download Direct APK
-            </a>
-            <!-- Indus Appstore (Secondary) -->
-            <a href="https://indusapp.store/os3f4be1" target="_blank" class="bg-[#111] border border-gray-700 text-white font-bold py-4 px-10 rounded-full hover:bg-gray-800 transition flex items-center justify-center gap-3">
-                Get on Indus Appstore
-            </a>
-        </div>
+<section class="dark">
+  <div class="wrap">
+    <p class="eyebrow">Quiet Power</p>
+    <h2>Teen cheezein, jo KELU ko alag karti hain.</h2>
+    <div class="grid">
+      <article class="card"><div class="icon">🧠</div><h3>Offline Nano AI + BYOK</h3><p>Bina internet, bina account, on-device AI. Ya apni Gemini, Claude, OpenAI, Groq key lagao. Direct device-to-provider, zero proxy.</p></article>
+      <article class="card"><div class="icon">⚡</div><h3>.kwf Automation Flows</h3><p>"Flow record karo" bolo. Clicks, form, loops aur conditions record karo, phir roz ek command mein chalao. Flow file share bhi karo.</p></article>
+      <article class="card"><div class="icon">🛡</div><h3>Privacy by default</h3><p>Ad aur tracker blocker, Private Mode, encrypted passwords, aur daily block stats. Tumhara data tumhare phone par.</p></article>
+    </div>
+  </div>
+</section>
 
-        <!-- Floating App Mockup -->
-        <div data-aos="zoom-in-up" data-aos-delay="500" data-aos-duration="1500" class="max-w-xs md:max-w-md mx-auto floating-mockup rounded-[2.5rem] p-2 bg-gray-900 border-t border-white/20">
-            <img src="screenshot.png" alt="Kelu Browser Interface" class="rounded-[2rem] w-full h-auto object-cover" onerror="this.src='https://via.placeholder.com/400x800/0a0a0a/a855f7?text=App+Screenshot'">
-        </div>
-    </header>
+<section class="wrap split">
+  <div>
+    <p class="eyebrow">5 Adaptive Themes</p>
+    <h2>Apni roshni, apna KELU.</h2>
+    <p class="lead">Theme chuno aur phone mein live dekho. Saath mein custom accent colors bhi.</p>
+    <div class="themeBtns" id="themes"></div>
+  </div>
+  <div class="phone"><div class="screen" id="themeScreen">
+    <div class="bar"><span>9:41</span><span id="themeName">Daylight Clean</span><span>5G</span></div>
+    <div class="voice"><div class="waves"><i></i><i></i><i></i><i></i><i></i></div>
+    <p style="font-size:23px;font-weight:800;margin-top:18px">"Kelu, summary batao"</p>
+    <p style="opacity:.65;font-size:14px">Is page ki 3 line summary taiyaar hai.</p></div>
+    <div class="dock"><span>⌂</span><span>▦</span><span>🎙</span><span>▤</span><span>☰</span></div>
+  </div></div>
+</section>
 
-    <!-- Bento Grid Architecture Section -->
-    <section class="bg-[#020202] py-32 border-t border-white/5 relative">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-20" data-aos="fade-up">
-                <h2 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">Elite Tech, <span class="text-gray-500">Zero Compromise.</span></h2>
-            </div>
-            
-            <!-- Bento Box Layout -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                
-                <!-- Large Featured Box -->
-                <div data-aos="fade-up" data-aos-delay="100" class="bento-card p-10 md:col-span-2 bg-gradient-to-br from-purple-900/20 to-black">
-                    <div class="text-purple-400 mb-6 bg-purple-500/10 w-16 h-16 rounded-2xl flex items-center justify-center">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122"></path></svg>
-                    </div>
-                    <h3 class="text-3xl font-bold mb-4">100% Zero-Touch</h3>
-                    <p class="text-gray-400 text-lg leading-relaxed">A complete paradigm shift. We eliminated the need for touch screens entirely. Navigate, read, and explore the web using only conversational voice commands.</p>
-                </div>
+<section class="wrap">
+  <p class="eyebrow">Accessibility</p>
+  <h2>Sabke liye hai.<br>Unke liye khaas hai.</h2>
+  <p class="lead">Jo dekh nahi sakte, unke liye KELU sirf browser nahi, digital independence hai. Volume Up + Down ek saath dabao, kahin se bhi KELU jaag jayega. Page suno, link kholo, form bharo, sirf awaaz se.</p>
+  <div class="grid">
+    <article class="card"><h3>Hindi + English</h3><p>Formal "Aap" ya Friendly style, speed, pitch aur volume tumhare hisaab se.</p></article>
+    <article class="card"><h3>Page Reader</h3><p>Article aloud, background controls, bada text, high contrast reading.</p></article>
+    <article class="card"><h3>Smart Auto-Fill</h3><p>Naam, phone, city, pincode. Shopping aur web forms awaaz se bharo.</p></article>
+  </div>
+</section>
 
-                <!-- Small Box 1 -->
-                <div data-aos="fade-up" data-aos-delay="200" class="bento-card p-8">
-                    <div class="text-blue-400 mb-6 bg-blue-500/10 w-14 h-14 rounded-2xl flex items-center justify-center">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">Offline Engine</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Absolute privacy. Core voice processing runs entirely on your device with zero-latency.</p>
-                </div>
+<section class="quote wrap">
+  <blockquote>"Bolenge nahi,<br><span>to hoga kaise?"</span></blockquote>
+  <div class="actions" style="justify-content:center">
+    <a class="btn primary" href="https://github.com/arjungaur1/kelu-browser/releases/latest/download/app-release.apk">Download KELU</a>
+    <a class="btn" href="https://linkedin.com/company/kelu-browser" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
 
-                <!-- Small Box 2 -->
-                <div data-aos="fade-up" data-aos-delay="300" class="bento-card p-8">
-                    <div class="text-green-400 mb-6 bg-green-500/10 w-14 h-14 rounded-2xl flex items-center justify-center">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">Custom AI APIs</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Plug in Claude, Gemini, or ChatGPT for a Jarvis-like personalized browsing experience.</p>
-                </div>
+<div class="wrap"><footer><span><b>KELU</b> Browser</span><span>© 2026 KELU Browser. Built with absolute resolve.</span></footer></div>
+<div class="sticky"><span>KELU Browser</span><a href="https://github.com/arjungaur1/kelu-browser/releases/latest/download/app-release.apk">Download</a></div>
 
-                <!-- Wide Box -->
-                <div data-aos="fade-up" data-aos-delay="400" class="bento-card p-10 md:col-span-2 bg-gradient-to-tr from-blue-900/10 to-black flex flex-col justify-center">
-                    <h3 class="text-2xl font-bold mb-3">Smartphone-Built Codebase</h3>
-                    <p class="text-gray-400 leading-relaxed">We didn't just break software boundaries; we broke hardware rules. The entire Kelu architecture was engineered natively on an Android smartphone.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Philosophy Section -->
-    <section class="container mx-auto px-6 py-32 max-w-5xl text-center">
-        <div data-aos="zoom-in" data-aos-duration="1000" class="relative z-10">
-            <h2 class="text-sm text-purple-500 font-bold tracking-[0.3em] uppercase mb-10">The Core Philosophy</h2>
-            <blockquote class="text-4xl md:text-6xl font-light italic leading-tight text-white mb-8 tracking-tight">
-                "Bolenge nahi, <br><span class="text-gray-500">to hoga kaise?</span>"
-            </blockquote>
-            <p class="text-xl text-gray-400 max-w-2xl mx-auto font-light">
-                If we don't even speak, how will it ever happen? We are on a mission to evolve from digital software freedom to physical hardware independence.
-            </p>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/5 bg-[#020202]">
-        <div class="container mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition cursor-pointer">
-                <svg class="w-6 h-6" viewBox="0 0 108 108"><path fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" d="M38,25 L38,83 M38,52 L73,25 M38,57 L73,83"/></svg>
-                <span class="font-bold tracking-widest text-sm">KELU</span>
-            </div>
-            <p class="text-gray-600 text-sm">© 2026 KELU Browser. Built with absolute resolve.</p>
-            <a href="https://linkedin.com/company/kelu-browser" target="_blank" class="text-gray-500 hover:text-white text-sm font-semibold transition">
-                LinkedIn
-            </a>
-        </div>
-    </footer>
-
-    <!-- Initialize Animations -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            once: true, // Animation happens only once when scrolling down
-            offset: 50, // Starts animation slightly earlier
-        });
-    </script>
+<script>
+const commands=[
+["Aaj ki khabar sunao","Top news padhkar suna raha hoon..."],
+["Flow record karo","Recording shuru. Ab jo karoge, flow ban jayega."],
+["Is page ki summary batao","3 line mein pura article samjha raha hoon."],
+["Form bhar do","Naam, phone, city aur pincode bhar diya."],
+["Nayi tab kholo, Wikipedia","Wikipedia khul gaya. Kya dhundhna hai?"]
+];
+const chips=document.getElementById('chips');
+commands.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='chip'+(i?'':' active');b.textContent='"'+c[0]+'"';
+  b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    document.getElementById('command').textContent='"Kelu, '+c[0].toLowerCase()+'"';
+    document.getElementById('result').textContent=c[1];
+    window.scrollTo({top:0,behavior:'smooth'});};
+  chips.appendChild(b);
+});
+const themes=[
+["AMOLED Pure Black","#000","#fff"],["Obsidian Dark","#171a21","#f2f4f8"],
+["Daylight Clean","#ffffff","#101418"],["Warm Paper","#f6ecd9","#3d2f1d"],
+["Dynamic Adaptive","#dcefe9","#063f3b"]];
+const box=document.getElementById('themes'),ts=document.getElementById('themeScreen');
+themes.forEach((t,i)=>{
+  const b=document.createElement('button');b.textContent=t[0];if(i===2)b.className='active';
+  b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    ts.style.background=t[1];ts.style.color=t[2];document.getElementById('themeName').textContent=t[0];};
+  box.appendChild(b);
+});
+</script>
 </body>
 </html>
